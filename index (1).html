@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنهج القرآني في التربية الإنسانية | بناء الصلابة النفسية والمناعة الشاملة</title>
+    
+    <!-- استيراد خطوط Google Fonts: Cairo للواجهة والنصوص و Amiri للآيات القرآنية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات ألوان وخطوط Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        emeraldDeep: '#0F4C45',
+                        emeraldLight: '#1A6B61',
+                        emeraldSoft: '#E8F1F0',
+                        goldWarm: '#C8963E',
+                        goldSoft: '#FBF5EA',
+                        coralCalm: '#C95D4B',
+                        coralSoft: '#FBECE9',
+                        inkDark: '#1E292B',
+                        inkMuted: '#526063'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        quran: ['Amiri', 'serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(15, 76, 69, 0.06)',
+                        'card': '0 10px 25px -5px rgba(15, 76, 69, 0.08)',
+                        'gold': '0 4px 15px rgba(200, 150, 62, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات أساسية وتفاعلية مخصصة */
+        body {
+            background-color: #FAF8F5;
+            color: #1E292B;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .quran-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.1;
+            letter-spacing: 0.2px;
+        }
+
+        /* إخفاء شريط التمرير الأفقي في قائمة التبويبات على الجوال مع إبقاء التمرير فعالاً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* حركات انتقال ناعمة */
+        .tab-panel {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تأثير النبض الخفيف لزر الطوارئ */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 93, 75, 0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(201, 93, 75, 0); }
+        }
+        .pulse-coral {
+            animation: softPulse 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emeraldDeep selection:text-white">
+
+    <!-- شريط الإشعارات العائم (بديل عن alert) -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4 w-11/12 max-w-md">
+        <div id="toast-box" class="bg-emeraldDeep text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center justify-between gap-3 border border-goldWarm/40">
+            <span id="toast-message" class="text-sm font-semibold"></span>
+            <span class="text-goldWarm text-lg">✦</span>
+        </div>
+    </div>
+
+    <!-- الرأس وشريط التنقل العلوي -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-emeraldDeep/10 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 pt-3 pb-2">
+            <!-- العنوان ومؤشر الإنجاز السريع -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-emeraldDeep text-goldWarm flex items-center justify-center shadow-soft shrink-0">
+                        <!-- أيقونة البوصلة / الميزان القرآني -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-7 7m7-7l7 7M5 10l-2 6h4l-2-6zm14 0l-2 6h4l-2-6z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-emeraldDeep leading-tight">المنهج القرآني في التربية الإنسانية</h1>
+                        <p class="text-xs sm:text-sm text-inkMuted">دليل عملي لبناء الصلابة النفسية والمناعة الشاملة • مستخلص من طرح د. نايف بن نهار</p>
+                    </div>
+                </div>
+
+                <!-- مؤشر الصلابة اليومي المصغر -->
+                <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border border-goldWarm/30 shadow-sm">
+                    <span class="text-xs font-bold text-inkMuted">مؤشر المناعة اليومي:</span>
+                    <span id="header-score" class="text-sm font-extrabold text-emeraldDeep">0%</span>
+                    <div class="w-16 h-2 bg-emeraldSoft rounded-full overflow-hidden">
+                        <div id="header-progress-bar" class="h-full bg-goldWarm transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التبويبات الخمسة -->
+            <nav aria-label="أقسام التطبيق" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="switchTab('tab-map')" id="btn-tab-map" class="nav-btn active-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-emeraldDeep text-white shadow-soft">
+                    <span>🧭</span>
+                    <span>1. خارطة القوة والمناعة</span>
+                </button>
+                <button onclick="switchTab('tab-mirror')" id="btn-tab-mirror" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-white text-inkDark hover:bg-emeraldSoft border border-emeraldDeep/10">
+                    <span>🪞</span>
+                    <span>2. مرآة النفس (التشخيص)</span>
+                </button>
+                <button onclick="switchTab('tab-mountain')" id="btn-tab-mountain" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-white text-inkDark hover:bg-emeraldSoft border border-emeraldDeep/10">
+                    <span>⛰️</span>
+                    <span>3. طريق الجبل والمواقف</span>
+                </button>
+                <button onclick="switchTab('tab-pillars')" id="btn-tab-pillars" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-white text-inkDark hover:bg-emeraldSoft border border-emeraldDeep/10">
+                    <span>🏛️</span>
+                    <span>4. مخرجات النموذج الـ 7</span>
+                </button>
+                <button onclick="switchTab('tab-family')" id="btn-tab-family" class="nav-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-white text-inkDark hover:bg-emeraldSoft border border-emeraldDeep/10">
+                    <span>🏡</span>
+                    <span>5. دليل الأسرة والمربي</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- التبويب الأول: خارطة القوة والمناعة -->
+        <!-- ===================================================================== -->
+        <section id="tab-map" class="tab-panel space-y-8">
+            
+            <!-- بطاقة الفكرة المحورية: التشخيص قبل التوجيه -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-emeraldDeep/10 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-32 h-32 bg-goldWarm/10 rounded-br-full pointer-events-none"></div>
+                
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emeraldSoft text-emeraldDeep text-xs font-extrabold mb-3">
+                        القاعدة الذهبية في فهم النفس
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep mb-4 leading-snug">
+                        القرآن يُشخِّص نفسك أولاً.. قبل أن يأمرك أو ينهاك!
+                    </h2>
+                    <p class="text-base sm:text-lg text-inkDark/90 leading-relaxed mb-6">
+                        لا يمكنك أن تبني شخصية قوية أو تربي نفسك تربية سليمة وأنت تجهل نقاط ضعفك الفطرية. القرآن لم يبدأ بـ "افعل ولا تفعل" فحسب، بل كشف لك أولاً طبيعة النفس الإنسانية الخام لتفهم لماذا تضعف، ومتى تطغى، وكيف ترتقي.
+                    </p>
+                </div>
+
+                <!-- مقارنة بصرية تفاعلية: نموذج الإنسان الخام vs نموذج الإنسان المؤمن -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                    <!-- النموذج الأول: الإنسان الخام -->
+                    <div class="rounded-2xl bg-coralSoft/70 border border-coralCalm/30 p-5 sm:p-6 transition-transform hover:-translate-y-0.5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-xl bg-coralCalm text-white text-xs font-bold">نموذج "الإنسان" الخام</span>
+                            <span class="text-2xl">🍂</span>
+                        </div>
+                        <p class="quran-text text-xl sm:text-2xl font-bold text-coralCalm mb-3 text-center bg-white/80 py-2.5 px-4 rounded-xl border border-coralCalm/20">
+                            ﴿ وَخُلِقَ الْإِنسَانُ ضَعِيفًا ﴾
+                        </p>
+                        <p class="text-sm text-inkDark leading-relaxed mb-3">
+                            لم يذكر القرآن لفظ <strong>"الإنسان"</strong> مجرداً إلا على وجه الوصف لضعفه الفطري؛ لأنه يحمل في داخله <strong>15 صفة سلبية كامنة</strong> (كالهلع، العجلة، الجزع، الكبر) تجعله هشاً أمام الأزمات ومتكبراً عند النعم.
+                        </p>
+                        <div class="text-xs font-bold text-coralCalm flex items-center gap-1.5">
+                            <span>⚠️ النتيجة:</span>
+                            <span>هشاشة نفسية، انفعال سريع، وتبعية للآخرين.</span>
+                        </div>
+                    </div>
+
+                    <!-- السهم / الانتقال ونموذج الإنسان المؤمن -->
+                    <div class="rounded-2xl bg-emeraldSoft/80 border border-emeraldDeep/25 p-5 sm:p-6 transition-transform hover:-translate-y-0.5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-xl bg-emeraldDeep text-white text-xs font-bold">نموذج "الإيمان" القوي</span>
+                            <span class="text-2xl">🌳</span>
+                        </div>
+                        <p class="quran-text text-xl sm:text-2xl font-bold text-emeraldDeep mb-3 text-center bg-white/90 py-2.5 px-4 rounded-xl border border-goldWarm/40">
+                            ﴿ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ ﴾
+                        </p>
+                        <p class="text-sm text-inkDark leading-relaxed mb-3">
+                            تبدأ قوتك الحقيقية وصلابتك حين تنتقل من "الإنسان الخام" إلى <strong>"الإنسان المؤمن"</strong>؛ وذلك بتطهير نفسك من الصفات السلبية واستبدالها بأضدادها الإيمانية (كالشكر، الصبر، الإنصاف، والتوكل).
+                        </p>
+                        <div class="text-xs font-bold text-emeraldDeep flex items-center gap-1.5">
+                            <span>✨ النتيجة:</span>
+                            <span>صلابة داخلية، سكينة، ومناعة نفسية وعقلية لا تهتز.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <button onclick="switchTab('tab-mirror')" class="inline-flex items-center gap-2 bg-emeraldDeep hover:bg-emeraldLight text-white font-bold px-6 py-3 rounded-2xl shadow-soft transition-all">
+                        <span>اكتشف صفاتك الكامنة الآن في مرآة النفس</span>
+                        <span>←</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- المناعة الثلاثية للإنسان -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-emeraldDeep">منظومة المناعة الشاملة للإنسان</h3>
+                        <p class="text-sm text-inkMuted">الأنظمة الحديثة تهتم بمناعة الجسد وتغفل عن المناعتين الأهم لحماية شخصيتك (اضغط على كل بطاقة للتفاصيل)</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- 1. المناعة النفسية -->
+                    <div onclick="toggleImmunityCard('imm-psych')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-soft border-2 border-emeraldDeep/15 hover:border-emeraldDeep transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emeraldSoft text-emeraldDeep flex items-center justify-center text-2xl">🛡️</div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-goldSoft text-goldWarm">الأهم للصلابة</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-emeraldDeep mb-2">1. المناعة النفسية</h4>
+                        <p class="text-sm text-inkMuted mb-3">درعك الواقي ضد القلق، الانهيار عند المصائب، والهشاشة النفسية المعاصرة.</p>
+                        <div id="imm-psych" class="pt-3 border-t border-gray-100 text-sm text-inkDark space-y-2">
+                            <p>• <strong>الأدوات:</strong> التوكل الصادق على الله، الإخبات، ورباطة الجأش.</p>
+                            <p>• <strong>الأثر اليومي:</strong> لا تجزع عند الخسارة، ولا تبطر عند المكسب، وتبقى متزناً في أصعب الظروف.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. المناعة العقلية -->
+                    <div onclick="toggleImmunityCard('imm-mental')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-soft border-2 border-emeraldDeep/15 hover:border-emeraldDeep transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-goldSoft text-goldWarm flex items-center justify-center text-2xl">🧠</div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emeraldSoft text-emeraldDeep">درع الاستقلال</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-emeraldDeep mb-2">2. المناعة العقلية</h4>
+                        <p class="text-sm text-inkMuted mb-3">حمايتك من التبعية العمياء، ثقافة القطيع، والانجراف خلف الشائعات والأهواء.</p>
+                        <div id="imm-mental" class="pt-3 border-t border-gray-100 text-sm text-inkDark space-y-2">
+                            <p>• <strong>الأدوات:</strong> التحاكم إلى الدليل والبرهان، والتوقف عما لا علم لك به.</p>
+                            <p>• <strong>الأثر اليومي:</strong> لا تقدس الأشخاص ولا تغتر بالكثرة، بل تدور مع الحق والدليل أينما كان.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. المناعة الجسدية -->
+                    <div onclick="toggleImmunityCard('imm-body')" class="cursor-pointer bg-white rounded-2xl p-6 shadow-soft border-2 border-emeraldDeep/15 hover:border-emeraldDeep transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gray-100 text-inkMuted flex items-center justify-center text-2xl">💪</div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-gray-100 text-inkMuted">الوعاء المادي</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-emeraldDeep mb-2">3. المناعة الجسدية</h4>
+                        <p class="text-sm text-inkMuted mb-3">حفظ الجسد بالطب والوقاية والتغذية السليمة ليكون قادراً على حمل الرسالة.</p>
+                        <div id="imm-body" class="pt-3 border-t border-gray-100 text-sm text-inkDark space-y-2">
+                            <p>• <strong>المشكلة المعاصرة:</strong> أنظمة التعليم والصحة تحصر اهتمامها هنا فقط!</p>
+                            <p>• <strong>التكامل:</strong> جسد قوي بلا مناعة نفسية وعقلية ينهار أمام أول أزمة حياتية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تنبيه بصري: قاعدة الاستغناء والطغيان -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border-r-8 border-coralCalm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-coralSoft text-coralCalm text-xs font-extrabold">
+                            <span>🚨 تنبيه نفسي خطير: بداية السقوط</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-inkDark">
+                            قاعدة الاستغناء والطغيان في حياتنا اليومية
+                        </h3>
+                        <p class="quran-text text-xl sm:text-2xl font-bold text-coralCalm bg-coralSoft/40 px-4 py-3 rounded-2xl">
+                            ﴿ كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ۝ أَن رَّآهُ اسْتَغْنَىٰ ﴾
+                        </p>
+                        <p class="text-sm sm:text-base text-inkDark/90 leading-relaxed">
+                            لاحظ دقة الوصف القرآني: لم يقل "إن استغنى" بل قال <strong>"أَن رَّآهُ اسْتَغْنَىٰ"</strong>! أي بمجرد أن يتوهم الإنسان في عقله أنه لم يعد بحاجة لأحد (بسبب ترقية، أو زيادة مال، أو شهادة علمية، أو منصب)، تبدأ فوراً مؤشرات الطغيان وتجاوز الحدود:
+                        </p>
+                        <ul class="text-sm text-inkDark space-y-1.5 pr-4 list-disc marker:text-coralCalm">
+                            <li>يتعالى على زملائه أو موظفيه ويستعرض عضلاته عليهم.</li>
+                            <li>تظهر في فلتات لسانه عبارة قارون: <span class="quran-text font-bold text-base text-emeraldDeep">﴿ إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي ﴾</span> (ينسب الفضل لنفسه وينسى الله).</li>
+                            <li>يتمرد على الأنظمة ومن كان سبباً في دعمه (وهو ما سماه د. نايف بـ <strong>"نظرية الذراع المتطاولة"</strong>).</li>
+                        </ul>
+                    </div>
+
+                    <!-- بطاقة الترياق المضاد للاستغناء -->
+                    <div class="bg-emeraldDeep text-white rounded-2xl p-6 lg:w-80 shrink-0 shadow-soft">
+                        <span class="text-goldWarm text-xs font-extrabold uppercase tracking-wider">الترياق الفوري</span>
+                        <h4 class="text-lg font-bold mt-1 mb-3">كيف تحمي نفسك من الطغيان؟</h4>
+                        <p class="text-sm text-white/90 leading-relaxed mb-4">
+                            كلما زاد مالك أو منصبك أو علمك، زِد من <strong>الافتقار إلى الله</strong> والتواضع للناس، وتذكر أن النعمة أمانة ستُسأل عنها، وليست ملكاً شخصياً تتعالى به.
+                        </p>
+                        <div class="p-3 rounded-xl bg-white/10 text-xs text-goldWarm font-semibold text-center">
+                            "الافتقار إلى الله هو قمة العزة والصلابة النفسية"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القاعدة الختامية الملهمة -->
+            <div class="bg-gradient-to-l from-emeraldDeep to-emeraldLight text-white rounded-3xl p-6 sm:p-10 shadow-card relative overflow-hidden">
+                <div class="absolute -bottom-8 -left-8 text-9xl text-white/5 font-quran select-none">❝</div>
+                <div class="relative z-10 max-w-4xl mx-auto text-center space-y-4">
+                    <span class="inline-block px-4 py-1 rounded-full bg-goldWarm text-emeraldDeep text-xs font-extrabold">
+                        الوصية الجامعة للدكتور نايف بن نهار
+                    </span>
+                    <blockquote class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-relaxed text-ivory">
+                        "أَخْرِجني ناقص معلومات، ولا تُخْرِجني ناقص تربية؛ نقص المعلومات يُعوَّض في أي مرحلة من مراحل العمر، أما نقص التربية فيُورِّط الإنسان ويُورِّط المجتمع بأكمله."
+                    </blockquote>
+                    <p class="text-sm text-goldWarm font-medium">
+                        — الشهادات والمهارات تُكتسب في أي وقت، أما بناء النفس وتزكيتها فهو أساس النجاة والقوة.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- التبويب الثاني: مرآة النفس — التشخيص الذاتي -->
+        <!-- ===================================================================== -->
+        <section id="tab-mirror" class="tab-panel hidden space-y-8">
+            
+            <!-- مقدمة المرآة -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-emeraldDeep/10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-coralSoft text-coralCalm text-xs font-extrabold mb-2">
+                            الخطوة العملية الأولى للتغيير
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep mb-2">
+                            مرآة النفس: الـ 15 صفة السلبية الفطرية
+                        </h2>
+                        <p class="text-sm sm:text-base text-inkDark/85 leading-relaxed">
+                            لا يوجد إنسان خالٍ من هذه الصفات الفطرية؛ كل واحد منا لديه <strong>3 إلى 6 صفات ظاهرة</strong> والبقية كامنة قد توقظها البيئة المحيطة (كالاختلاط بالبخلاء أو المجادلين). 
+                            <br><span class="text-emeraldDeep font-bold">👈 اضغط على أي صفة لقراءة تشخيصها، أو حدد (3 إلى 6 صفات) تراها في نفسك لاستخراج خطتك العلاجية.</span>
+                        </p>
+                    </div>
+
+                    <!-- عداد الصفات المختارة للتشخيص -->
+                    <div class="bg-ivory border-2 border-goldWarm/40 rounded-2xl p-4 text-center shrink-0 min-w-[200px]">
+                        <div class="text-xs font-bold text-inkMuted mb-1">الصفات المحددة للتشخيص</div>
+                        <div class="text-3xl font-extrabold text-emeraldDeep">
+                            <span id="selected-count">0</span> <span class="text-base font-normal text-inkMuted">/ 6</span>
+                        </div>
+                        <button onclick="generatePersonalPlan()" id="btn-generate-plan" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-goldWarm hover:bg-amber-600 text-white font-bold text-sm shadow-gold transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                            استخرج خطتي النفسية ✨
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منطقة عرض تفاصيل الصفة المختارة للمطالعة السريعة -->
+            <div id="trait-detail-viewer" class="hidden bg-white rounded-3xl p-6 shadow-card border-2 border-emeraldDeep/20 transition-all">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs font-bold text-coralCalm bg-coralSoft px-3 py-1 rounded-lg">بطاقة التشخيص التفصيلية</span>
+                        <h3 id="viewer-title" class="text-2xl font-extrabold text-emeraldDeep mt-2"></h3>
+                    </div>
+                    <button onclick="closeTraitViewer()" class="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-inkMuted font-bold text-sm">✕ إغلاق</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-ivory p-4 rounded-2xl border border-gray-200/70 space-y-2">
+                        <div class="text-xs font-bold text-inkMuted">الشاهد القرآني:</div>
+                        <p id="viewer-verse" class="quran-text text-xl font-bold text-emeraldDeep"></p>
+                        <div class="text-xs font-bold text-inkMuted pt-2">معناها في حياتنا اليومية:</div>
+                        <p id="viewer-meaning" class="text-sm text-inkDark leading-relaxed"></p>
+                    </div>
+                    <div class="bg-emeraldSoft/60 p-4 rounded-2xl border border-emeraldDeep/20 space-y-2">
+                        <div class="text-xs font-bold text-coralCalm">⚠️ خطورتها النفسية والاجتماعية:</div>
+                        <p id="viewer-danger" class="text-sm text-inkDark leading-relaxed"></p>
+                        <div class="text-xs font-bold text-emeraldDeep pt-2">🛡️ الصفة الإيمانية المضادة (العلاج):</div>
+                        <p id="viewer-antidote" class="text-base font-extrabold text-emeraldDeep"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة البطاقات الـ 15 -->
+            <div id="traits-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- يتم توليد البطاقات الـ 15 ديناميكياً عبر JavaScript -->
+            </div>
+
+            <!-- الخطة النفسية العلاجية المخصصة للمستخدم -->
+            <div id="personal-plan-section" class="hidden scroll-mt-24 space-y-5 pt-4">
+                <div class="bg-emeraldDeep text-white rounded-3xl p-6 sm:p-8 shadow-card">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4 mb-6">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-goldWarm text-emeraldDeep text-xs font-extrabold">وصفتك التربوية الخاصة</span>
+                            <h3 class="text-2xl font-extrabold mt-2">خطتك النفسية اليومية لبناء الصلابة والمناعة الشاملة</h3>
+                            <p class="text-sm text-white/80 mt-1">تم حفظ هذه الخطة تلقائياً في جهازك لتراجعها وتطبقها يومياً.</p>
+                        </div>
+                        <button onclick="resetDiagnosis()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-all">
+                            إعادة اختيار الصفات ↺
+                        </button>
+                    </div>
+
+                    <div id="plan-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- البطاقات العلاجية المخصصة تظهر هنا -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- التبويب الثالث: طريق الجبل ومحاكي المواقف -->
+        <!-- ===================================================================== -->
+        <section id="tab-mountain" class="tab-panel hidden space-y-8">
+            
+            <!-- 1. الرسم البصري التفاعلي لمسار الجبل -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-emeraldDeep/10">
+                <div class="max-w-3xl mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-emeraldSoft text-emeraldDeep text-xs font-extrabold mb-2">
+                        خريطة الصعود والهبوط
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep mb-2">
+                        تشبيه طريق الجبل: أين تقف الآن؟
+                    </h2>
+                    <p class="text-sm sm:text-base text-inkDark/85 leading-relaxed">
+                        الإنسان لم يولد في القمة ولا في القاع، بل وُلدنا جميعاً في <strong>منتصف طريق جبلي</strong> (<span class="quran-text font-bold text-emeraldDeep">﴿ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا ﴾</span>). الصعود يحتاج مجاهدة، والهبوط سهل ومُغري. اضغط على محطات الجبل لاستكشافها:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- رسم الجبل التفاعلي SVG -->
+                    <div class="lg:col-span-7 bg-ivory rounded-2xl p-4 border border-emeraldDeep/10">
+                        <svg viewBox="0 0 600 340" class="w-full h-auto select-none">
+                            <!-- خلفية السماء المتدرجة -->
+                            <defs>
+                                <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#0F4C45" />
+                                    <stop offset="55%" stop-color="#2D7A6E" />
+                                    <stop offset="100%" stop-color="#C95D4B" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- شكل الجبل -->
+                            <polygon points="300,30 560,310 40,310" fill="url(#mountainGrad)" opacity="0.15" />
+                            <polyline points="40,310 300,30 560,310" fill="none" stroke="#0F4C45" stroke-width="3" stroke-dasharray="6,4" />
+
+                            <!-- خط المنتصف (نقطة البداية) -->
+                            <line x1="120" y1="185" x2="480" y2="185" stroke="#C8963E" stroke-width="2" stroke-dasharray="4,4" />
+
+                            <!-- المحطة 1: القمة (النفس المطمئنة) -->
+                            <g onclick="selectMountainStage('peak')" class="cursor-pointer group">
+                                <circle cx="300" cy="45" r="22" fill="#0F4C45" stroke="#C8963E" stroke-width="4" />
+                                <text x="300" y="51" text-anchor="middle" fill="#FFFFFF" font-size="16">👑</text>
+                                <rect x="195" y="4" width="210" height="24" rx="12" fill="#0F4C45" />
+                                <text x="300" y="20" text-anchor="middle" fill="#FAF8F5" font-size="12" font-weight="bold">القمة: النفس المطمئنة (اضغط)</text>
+                            </g>
+
+                            <!-- المحطة 2: المنتصف (نقطة الابتلاء) -->
+                            <g onclick="selectMountainStage('middle')" class="cursor-pointer">
+                                <circle cx="300" cy="185" r="24" fill="#C8963E" stroke="#FFFFFF" stroke-width="4" />
+                                <text x="300" y="191" text-anchor="middle" fill="#FFFFFF" font-size="16">🧭</text>
+                                <rect x="180" y="215" width="240" height="26" rx="13" fill="#C8963E" />
+                                <text x="300" y="232" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">المنتصف: مكان ولادتك واختبارك</text>
+                            </g>
+
+                            <!-- المحطة 3: منحدر الهبوط (الشهوات والتبرير) -->
+                            <g onclick="selectMountainStage('slope')" class="cursor-pointer">
+                                <circle cx="155" cy="245" r="20" fill="#C95D4B" stroke="#FFFFFF" stroke-width="3" />
+                                <text x="155" y="251" text-anchor="middle" fill="#FFFFFF" font-size="14">📉</text>
+                                <rect x="45" y="272" width="220" height="24" rx="12" fill="#FBECE9" stroke="#C95D4B" />
+                                <text x="155" y="288" text-anchor="middle" fill="#C95D4B" font-size="11" font-weight="bold">منحدر الهبوط: الشهوات والتزيين</text>
+                            </g>
+
+                            <!-- المحطة 4: القاع (السقوط الحر / الشرك) -->
+                            <g onclick="selectMountainStage('abyss')" class="cursor-pointer">
+                                <circle cx="450" cy="285" r="20" fill="#7F1D1D" stroke="#FFFFFF" stroke-width="3" />
+                                <text x="450" y="291" text-anchor="middle" fill="#FFFFFF" font-size="14">⚠️</text>
+                                <rect x="345" y="310" width="210" height="24" rx="12" fill="#7F1D1D" />
+                                <text x="450" y="326" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">القاع: السقوط الحر (الشرك والتعلق)</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- بطاقة شرح المحطة المختارة -->
+                    <div id="mountain-info-box" class="lg:col-span-5 bg-emeraldSoft/60 rounded-2xl p-6 border border-emeraldDeep/20 space-y-3">
+                        <span id="m-badge" class="inline-block px-3 py-1 rounded-lg bg-emeraldDeep text-white text-xs font-bold">قمة الدنيا</span>
+                        <h3 id="m-title" class="text-xl font-extrabold text-emeraldDeep">القمة: النفس المطمئنة</h3>
+                        <p id="m-verse" class="quran-text text-lg font-bold text-goldWarm bg-white px-3 py-2 rounded-xl border border-goldWarm/30">
+                            ﴿ يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ﴾
+                        </p>
+                        <p id="m-desc" class="text-sm text-inkDark leading-relaxed">
+                            القمة في الدنيا ليست الجنة (فالجنة في الآخرة)، بل القمة هي الوصول إلى <strong>"النفس المطمئنة"</strong>؛ المرحلة التي تصبح فيها الطاعة سهلة ومريحة لنفسك بعد المجاهدة، وتنكسر فيها وساوس الشيطان والنفس الأمارة بالسوء فتعيش في سكينة وطمأنينة دائمة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. زر الطوارئ النفسي: أوقف النزغ الآن -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-coralCalm/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-coralSoft text-coralCalm text-xs font-extrabold mb-2">
+                            إسعاف نفسي فوري
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-inkDark">
+                            زر الطوارئ النفسي: كيف يجرّك الشيطان للأسفل؟
+                        </h3>
+                        <p class="text-sm text-inkMuted mt-1">
+                            إذا شعرت الآن بغضب، أو وسوسة معصية، أو رغبة في الانتقام والجدال، اضغط على زر الطوارئ وحدد في أي مرحلة أنت الآن لتقطع الطريق فوراً:
+                        </p>
+                    </div>
+
+                    <button onclick="openEmergencyTool()" class="pulse-coral shrink-0 bg-coralCalm hover:bg-red-700 text-white font-extrabold px-6 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all">
+                        <span class="text-xl">🛑</span>
+                        <span>أوقف النزغ الآن!</span>
+                    </button>
+                </div>
+
+                <!-- خطوات خطة الشيطان الثلاث التفاعلية -->
+                <div id="emergency-steps" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- المرحلة 1: النزغ -->
+                    <div onclick="activateEmergencyStep(1)" id="em-step-1" class="cursor-pointer rounded-2xl p-5 bg-ivory border-2 border-emeraldDeep/15 hover:border-emeraldDeep transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-8 h-8 rounded-full bg-emeraldDeep text-white font-bold flex items-center justify-center text-sm">1</span>
+                            <span class="text-xs font-bold text-emeraldDeep bg-emeraldSoft px-2.5 py-1 rounded-lg">أسهل مرحلة للقطع</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-emeraldDeep mb-1">مرحلة "النَّزْغ" (خاطرة عابرة)</h4>
+                        <p class="text-xs text-inkMuted mb-3">مجرد فكرة سلبية أو شرارة غضب خطرت ببالك للتو.</p>
+                        <div class="p-3 rounded-xl bg-white border border-emeraldDeep/10 text-xs space-y-1.5">
+                            <p class="quran-text text-base font-bold text-emeraldDeep">﴿ وَإِمَّا يَنزَغَنَّكَ مِنَ الشَّيْطَانِ نَزْغٌ فَاسْتَعِذْ بِاللَّهِ ﴾</p>
+                            <p class="font-bold text-inkDark">✅ الإجراء الفوري: قل "أعوذ بالله من الشيطان الرجيم" بوعي، وغيّر جلستك أو مكانك فوراً.</p>
+                        </div>
+                    </div>
+
+                    <!-- المرحلة 2: التزيين -->
+                    <div onclick="activateEmergencyStep(2)" id="em-step-2" class="cursor-pointer rounded-2xl p-5 bg-ivory border-2 border-goldWarm/30 hover:border-goldWarm transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-8 h-8 rounded-full bg-goldWarm text-white font-bold flex items-center justify-center text-sm">2</span>
+                            <span class="text-xs font-bold text-goldWarm bg-goldSoft px-2.5 py-1 rounded-lg">مرحلة التبرير</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-inkDark mb-1">مرحلة "التزيين" (تبرير الخطأ)</h4>
+                        <p class="text-xs text-inkMuted mb-3">لم تستعذ، فبدأ عقلك يبرر لك الخطأ: "هو يستحق"، "الكل يفعل ذلك".</p>
+                        <div class="p-3 rounded-xl bg-white border border-goldWarm/20 text-xs space-y-1.5">
+                            <p class="quran-text text-base font-bold text-goldWarm">﴿ وَزَيَّنَ لَهُمُ الشَّيْطَانُ أَعْمَالَهُمْ ﴾</p>
+                            <p class="font-bold text-inkDark">✅ الإجراء الفوري: اكشف الخدعة العقلية! سمِّ الخطأ باسمه الحقيقي ولا تبحث له عن أعذار.</p>
+                        </div>
+                    </div>
+
+                    <!-- المرحلة 3: الانجرار -->
+                    <div onclick="activateEmergencyStep(3)" id="em-step-3" class="cursor-pointer rounded-2xl p-5 bg-ivory border-2 border-coralCalm/30 hover:border-coralCalm transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-8 h-8 rounded-full bg-coralCalm text-white font-bold flex items-center justify-center text-sm">3</span>
+                            <span class="text-xs font-bold text-coralCalm bg-coralSoft px-2.5 py-1 rounded-lg">خدعة السهولة</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-coralCalm mb-1">مرحلة "الانجرار" وتيسير العُسرى</h4>
+                        <p class="text-xs text-inkMuted mb-3">تشعر أن طريق الخطأ ميسّر ومفتوح أمامك فتظن أن ذلك علامة رضا!</p>
+                        <div class="p-3 rounded-xl bg-white border border-coralCalm/20 text-xs space-y-1.5">
+                            <p class="quran-text text-base font-bold text-coralCalm">﴿ فَسَنُيَسِّرُهُ لِلْعُسْرَىٰ ﴾</p>
+                            <p class="font-bold text-inkDark">✅ الإجراء الفوري: تذكر أن <strong>السهولة ليست معياراً للحق</strong>؛ طريق الهبوط سهل دائماً، توقف الآن!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. مختبر المواقف اليومية (مفتاح للخير مغلاق للشر & الشكر العملي) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-emeraldDeep/10">
+                <div class="mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-goldSoft text-goldWarm text-xs font-extrabold mb-2">
+                        التطبيق العملي في الحياة
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-emeraldDeep">
+                        مختبر المواقف اليومية: كن "مفتاحاً للخير مغلاقاً للشر"
+                    </h3>
+                    <p class="text-sm text-inkMuted mt-1">
+                        الشكر الحقيقي هو <strong>"أن تتصرف بالنعم وفق إرادة المنعم"</strong>. اختر موقفاً واقعياً وجرّب كيف يتصرف الإنسان الخام (المنوع) وكيف يتصرف الإنسان المؤمن (الشكور):
+                    </p>
+                </div>
+
+                <!-- أزرار اختيار السيناريو -->
+                <div class="flex flex-wrap gap-2 mb-6" id="scenario-tabs">
+                    <button onclick="loadScenario(0)" class="scen-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-emeraldDeep text-white transition-all">1. نجاح زميل أو مشروع</button>
+                    <button onclick="loadScenario(1)" class="scen-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-ivory text-inkDark border border-gray-200 hover:bg-emeraldSoft transition-all">2. مجلس فيه غيبة</button>
+                    <button onclick="loadScenario(2)" class="scen-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-ivory text-inkDark border border-gray-200 hover:bg-emeraldSoft transition-all">3. امتلاك منصب أو صلاحية</button>
+                    <button onclick="loadScenario(3)" class="scen-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-ivory text-inkDark border border-gray-200 hover:bg-emeraldSoft transition-all">4. نعمة المال والرزق</button>
+                </div>
+
+                <!-- مساحة عرض السيناريو والتفاعل -->
+                <div id="scenario-container" class="bg-ivory rounded-2xl p-5 sm:p-6 border border-emeraldDeep/15">
+                    <!-- يتم تعبئته بواسطة JS -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- التبويب الرابع: مخرجات النموذج القرآني الـ 7 -->
+        <!-- ===================================================================== -->
+        <section id="tab-pillars" class="tab-panel hidden space-y-8">
+            
+            <!-- مقدمة الأركان السبعة -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-emeraldDeep/10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-goldSoft text-goldWarm text-xs font-extrabold mb-2">
+                            مخرجات المنهج القرآني
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep mb-2">
+                            مخرجات النموذج القرآني الـ 7: كيف تصبح "قرآنًا يمشي على الأرض"؟
+                        </h2>
+                        <p class="text-sm sm:text-base text-inkDark/85 leading-relaxed">
+                            عندما تتربى على هذا المنهج تتحول إلى شخصية حرة، متزنة، وصلبة نفسيًّا وعقليًّا لا تخضع للقطيع ولا تنكسر أمام الأزمات. تصفح المخرجات السبعة، وفعّل مهامك اليومية بالأسفل لقياس صلابتك.
+                        </p>
+                    </div>
+
+                    <!-- بطاقة التقدم اليومي -->
+                    <div class="bg-emeraldDeep text-white rounded-2xl p-5 shrink-0 min-w-[230px] shadow-soft">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-goldWarm font-bold">مؤشر الصلابة اليومي</span>
+                            <span id="pillars-percent" class="text-xl font-extrabold text-white">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden mb-2">
+                            <div id="pillars-progress-bar" class="h-full bg-goldWarm transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="pillars-feedback" class="text-xs text-white/90">ابدأ بتطبيق مهمة واحدة اليوم لتعزيز صلابتك النفسية.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قائمة الأركان السبعة + متتبع العادات اليومي -->
+            <div id="pillars-list" class="space-y-4">
+                <!-- يتم توليد البطاقات السبعة ديناميكياً عبر JS -->
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- التبويب الخامس: دليل الأسرة والمربي -->
+        <!-- ===================================================================== -->
+        <section id="tab-family" class="tab-panel hidden space-y-8">
+            
+            <!-- مقدمة دليل الأسرة -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-emeraldDeep/10">
+                <span class="inline-block px-3 py-1 rounded-full bg-emeraldSoft text-emeraldDeep text-xs font-extrabold mb-3">
+                    كلكم راعٍ وكلكم مسؤول عن رعيته
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep mb-3">
+                    دليل الأسرة والمربي: كيف تحمي أبناءك من الهشاشة؟
+                </h2>
+                <p class="text-base text-inkDark/90 leading-relaxed mb-6">
+                    إذا قصّر النظام التعليمي في بناء النفوس واكتفى بحشو المعلومات، فإن المسؤولية العظمى تقع على عاتق الوالدين والمربين في البيت. أكبر خطأ يقع فيه الآباء اليوم هو الخلط بين "تأمين الرزق" و"تأمين الأخلاق".
+                </p>
+
+                <!-- مقارنة بصرية: تأمين الأرزاق vs تأمين الأخلاق -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="rounded-2xl bg-coralSoft/60 border border-coralCalm/30 p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-3xl">💸</span>
+                            <h3 class="text-xl font-extrabold text-coralCalm">الانشغال بـ "تأمين الأرزاق" فقط</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-inkDark">
+                            <li>• التركيز الكامل على المدارس الأجنبية، الدرجات، وتوفير الرفاهية المادية.</li>
+                            <li>• إهمال الجلوس مع الأبناء لتعريفهم بطبيعة أنفسهم وكيفية ضبط انفعالاتهم.</li>
+                            <li>• <strong>النتيجة المؤلمة:</strong> يتفاجأ الوالدان بعقوق الأبناء، ضعف شخصياتهم، انعدام تحملهم للمسؤولية، وهشاشتهم أمام أول صدمة في الحياة!</li>
+                        </ul>
+                    </div>
+
+                    <div class="rounded-2xl bg-emeraldSoft/80 border border-emeraldDeep/25 p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-3xl">🌱</span>
+                            <h3 class="text-xl font-extrabold text-emeraldDeep">الأولوية لـ "تأمين الأخلاق والتربية"</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-sm text-inkDark">
+                            <li>• بناء مناعة نفسية وعقلية تجعل الابن قادراً على التمييز بين الحق والباطل.</li>
+                            <li>• تعليمه أن الرزق بيد الله، وأن قيمته الحقيقية في صدقه، إنصافه، وبرّه.</li>
+                            <li>• <strong>النتيجة المباركة:</strong> ابن قوي الشخصية، بارٌّ بوالديه، نافع لمجتمعه، وقادر على تحصيل العلوم والمهارات في أي مرحلة من عمره.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخطوات العملية الأربع للوالدين -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white rounded-2xl p-6 shadow-soft border border-emeraldDeep/10">
+                    <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldWarm font-extrabold flex items-center justify-center mb-3">1</div>
+                    <h4 class="text-lg font-extrabold text-emeraldDeep mb-2">القدوة أولاً: أصلح نفسك ليصلح أبناؤك</h4>
+                    <p class="text-sm text-inkDark/85 leading-relaxed">
+                        الأبناء لا يتعلمون بالوعظ المجرد، بل بالمحاكاة. عندما يراك ابنك تضبط غضبك، ولا تغتاب أحداً في المجلس، وتعدل حتى مع من تختلف معه، وتُرجع الفضل لله عند النجاح؛ فأنت تزرع فيه النموذج القرآني عملياً.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-soft border border-emeraldDeep/10">
+                    <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldWarm font-extrabold flex items-center justify-center mb-3">2</div>
+                    <h4 class="text-lg font-extrabold text-emeraldDeep mb-2">اشرح لهم طبيعة النفس قبل أن تلومهم</h4>
+                    <p class="text-sm text-inkDark/85 leading-relaxed">
+                        بدلاً من توبيخ الطفل أو المراهق عند العجلة أو الجزع، اجلس معه واشرح له: "يا بني، الإنسان خُلق عجولاً وهلوعاً، وهذا شعور طبيعي، لكن المؤمن القوي يدرّب نفسه على الصبر والتأني". الفهم يزيل الحرج ويفتح باب التغيير.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-soft border border-emeraldDeep/10">
+                    <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldWarm font-extrabold flex items-center justify-center mb-3">3</div>
+                    <h4 class="text-lg font-extrabold text-emeraldDeep mb-2">حصّن عقولهم ضد "ثقافة القطيع"</h4>
+                    <p class="text-sm text-inkDark/85 leading-relaxed">
+                        علّم أبناءك ألا ينبهروا بالمشاهير أو الأكثرية لمجرد كثرتهم. درّبهم في نقاشات الأسرة على سؤال: "ما الدليل والبرهان؟"، وشجّعهم على الاعتراف بالخطأ بشجاعة دون مكابرة (علاج صفة الخصيم).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-soft border border-emeraldDeep/10">
+                    <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldWarm font-extrabold flex items-center justify-center mb-3">4</div>
+                    <h4 class="text-lg font-extrabold text-emeraldDeep mb-2">اربطهم بالمستضعفين وعوّدهم على الشكر</h4>
+                    <p class="text-sm text-inkDark/85 leading-relaxed">
+                        أشرك أبناءك في مساعدة المحتاجين وزيارة الأقارب واليتامى؛ فالقرب من المستضعفين يقتل الكبر والاستغناء في قلوبهم، ويعلمهم أن النعم التي بين أيديهم تستوجب الشكر والعطاء لا التفاخر.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-emeraldDeep text-white/80 py-6 px-4 mt-12 border-t border-goldWarm/30">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right">
+                <p class="font-bold text-white">تطبيق المنهج القرآني في التربية الإنسانية وبناء الشخصية</p>
+                <p class="text-white/70 mt-0.5">مستلهم من طرح د. نايف بن نهار • أداة تفاعلية للتزكية اليومية وبناء الصلابة النفسية</p>
+            </div>
+            <div class="quran-text text-base text-goldWarm font-bold">
+                ﴿ قَدْ أَفْلَحَ مَن زَكَّاهَا ﴾
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- المنطق البرمجي التفاعلي وحفظ البيانات (JavaScript) -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. قاعدة بيانات الصفات الـ 15 السلبية الفطرية من القرآن
+        const traitsData = [
+            {
+                id: 'haloo',
+                name: 'هلوع',
+                verse: '﴿ إِنَّ الْإِنسَانَ خُلِقَ هَلُوعًا ﴾',
+                meaning: 'شديد الحرص والاضطراب النفسي؛ يتوتر بسرعة أمام المجهول والمستقبل ويفقد اتزانه عند تغير الأحوال.',
+                danger: 'يجعلك تعيش في قلق دائم وتفقد اتزانك وهدوءك أمام من حولك عند أول أزمة.',
+                antidote: 'السكينة والتوكل على الله',
+                exercise: 'عندما تشعر بتسارع القلق اليوم، توقف لدقيقة وتنفس بعمق وقل بيقين: "حسبي الله ونعم الوكيل، الأمر كله بيد الله".'
+            },
+            {
+                id: 'jazoo',
+                name: 'جزوع',
+                verse: '﴿ إِذَا مَسَّهُ الشَّرُّ جَزُوعًا ﴾',
+                meaning: 'كثير الشكوى والانهيار عند وقوع مصيبة أو خسارة مالية أو صحية، وعدم تحمل الضغوط.',
+                danger: 'يحول المشكلة الصغيرة إلى كارثة نفسية، ويفقدك ثقة من يعتمدون عليك في أسرتك أو عملك.',
+                antidote: 'الصبر ورباطة الجأش',
+                exercise: 'إذا واجهت موقفاً مزعجاً اليوم، امسك لسانك عن الشكوى لأول 15 دقيقة، وابحث عن الحل العملي بهدوء.'
+            },
+            {
+                id: 'manoo',
+                name: 'منوع',
+                verse: '﴿ وَإِذَا مَسَّهُ الْخَيْرُ مَنُوعًا ﴾ • ﴿ مَّنَّاعٍ لِّلْخَيْرِ ﴾',
+                meaning: 'يحبس الخير عن الناس؛ يبخل بماله أو علمه أو جاهه، أو يعطل مشاريع الآخرين الناجحة لأنها ليست باسمه.',
+                danger: 'يصفه القرآن بأنه "معتدٍ أثيم"؛ لأنه يقف كالعصا في الدولاب فيعطل النفع العام ويفقد محبة الناس.',
+                antidote: 'مفتاح للخير معطاء',
+                exercise: 'ابحث اليوم عن فرصة لتسهيل أمر شخص، أو دعم فكرة زميل، أو مشاركة معلومة نافعة دون انتظار مقابل.'
+            },
+            {
+                id: 'ajool',
+                name: 'عجول',
+                verse: '﴿ وَكَانَ الْإِنسَانُ عَجُولًا ﴾',
+                meaning: 'التسرع في إصدار الأحكام على الناس، أو استعجال النتائج دون صبر، أو التهور في ردود الفعل.',
+                danger: 'يوقعك في قرارات خاطئة، ظلم للآخرين، وندم متكرر يضعف صورتك كشخص رزين.',
+                antidote: 'الأناة والتثبت',
+                exercise: 'أجّل أي قرار مهم أو رد غاضب على رسالة أو موقف لمدة ساعة كاملة قبل الإرسال أو الكلام.'
+            },
+            {
+                id: 'qatoor',
+                name: 'قتور',
+                verse: '﴿ وَكَانَ الْإِنسَانُ قَتُورًا ﴾',
+                meaning: 'البخل الشديد والتضييق في الإنفاق على النفس والأهل والمجتمع خوفاً من الفقر رغم توفر المال.',
+                danger: 'يقتل البركة ويجعل صاحبه عبداً للأرقام في البنوك بدلاً من أن يرى أثر ماله سعادة في وجوه الناس.',
+                antidote: 'السخاء والاعتدال',
+                exercise: 'أخرج صدقة اليوم ولو يسيرة بنية التحرر من شُح النفس، وأدخل سروراً مادياً على أهل بيتك.'
+            },
+            {
+                id: 'qanoot',
+                name: 'قنوط / يئوس',
+                verse: '﴿ وَإِن مَّسَّهُ الشَّرُّ فَيَئُوسٌ قَنُوطٌ ﴾',
+                meaning: 'الاستسلام لليأس وفقدان الأمل في فرج الله بمجرد تعثر الطريق أو تأخر الإجابة.',
+                danger: 'يشلّ طاقتك العقلية والعملية ويطفئ روح المبادرة لديك.',
+                antidote: 'حسن الظن بالله والرجاء',
+                exercise: 'اكتب 3 أزمات سابقة ظننت أنها لن تنتهي، وكيف لطف الله بك فيها، لتجدد ثقتك بفرجه القريب.'
+            },
+            {
+                id: 'zaloom',
+                name: 'ظلوم',
+                verse: '﴿ إِنَّهُ كَانَ ظَلُومًا جَهُولًا ﴾',
+                meaning: 'تجاوز الحدود وهضم حقوق الآخرين عند الغضب أو الخصومة، أو ظلم النفس بالمعاصي.',
+                danger: 'الظلم ظلمات؛ يسلب البركة من حياتك ويولد العداوات ويُضعف ميزانك الأخلاقي.',
+                antidote: 'العدل والإنصاف حتى مع الخصوم',
+                exercise: 'راجع تعاملك مع من تحت يدك (أبناء، موظفون، عمال) وتأكد أنك تعطي كل ذي حق حقه كاملاً.'
+            },
+            {
+                id: 'jahool',
+                name: 'جهول',
+                verse: '﴿ إِنَّهُ كَانَ ظَلُومًا جَهُولًا ﴾',
+                meaning: 'التصرف بطيش دون علم، أو الخوض في نقاشات وفتاوى وأمور لا يملك فيها برهاناً.',
+                danger: 'يوقع الإنسان في التبعية للقطيع وترديد الشائعات دون تحقق.',
+                antidote: 'العلم والتوقف عند عدم المعرفة',
+                exercise: 'تدرب اليوم على قول عبارة "لا أعلم" بكل ثقة في أي موضوع لا تملك فيه دليلاً واضحاً.'
+            },
+            {
+                id: 'khaseem',
+                name: 'خصيم (مجادل)',
+                verse: '﴿ وَكَانَ الْإِنسَانُ أَكْثَرَ شَيْءٍ جَدَلًا ﴾',
+                meaning: 'المكابرة في النقاش؛ يعرف أنه مخطئ لكنه يماطل ويجادل بالباطل خوفاً من الإحراج أمام الناس!',
+                danger: 'المكابرة تُسقط قدر الإنسان في أعين العقلاء، بينما الاعتراف بالحق يرفع شأنه ويحرر عقله.',
+                antidote: 'الموضوعية والاعتراف بالحق',
+                exercise: 'في أي نقاش اليوم، إذا تبيّن لك صواب رأي الطرف الآخر، قل فوراً: "كلامك صحيح وأنا أرجع إليه".'
+            },
+            {
+                id: 'farih',
+                name: 'فَرِح (بطر)',
+                verse: '﴿ إِنَّهُ لَفَرِحٌ فَخُورٌ ﴾',
+                meaning: 'الفرح المذموم الذي يصحبه البطر ونسيان المنعم، والشماتة بالآخرين عند النجاح.',
+                danger: 'ينسيك حقيقة أن النعمة ابتلاء واختبار، ويمهد للغرور والطغيان.',
+                antidote: 'الشكر والتواضع لله',
+                exercise: 'عند سماع أي خبر سار اليوم، انسب الفضل لله أولاً وقل: "هذا من فضل ربي ليبلوني أأشكر أم أكفر".'
+            },
+            {
+                id: 'fakhoor',
+                name: 'فخور',
+                verse: '﴿ إِنَّ اللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًا فَخُورًا ﴾',
+                meaning: 'التباهي المستمر بالإنجازات، النسب، المال، أو المظاهر لكسب إعجاب الناس.',
+                danger: 'التفاخر دليل نقص داخلي، ويجعل صاحبه أسيراً لنظرات الناس ومدحهم.',
+                antidote: 'الإخلاص والستر',
+                exercise: 'أنجز عملاً صالحاً أو مساعدة اليوم واجعلها سراً بينك وبين الله دون أن تخبر بها أحداً.'
+            },
+            {
+                id: 'mukhtal',
+                name: 'مختال',
+                verse: '﴿ وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا ﴾',
+                meaning: 'التكبر في المشية والكلام والتعامل، والنظر للناس بفوقية واستصغار.',
+                danger: 'يبغضه الله وينفر منه الناس، ويعزله عن النصيحة الصادقة.',
+                antidote: 'التواضع ولين الجانب',
+                exercise: 'ابدأ بالسلام على من تلقاه اليوم بابتسامة صادقة، واستمع باهتمام لمن هو أصغر منك سناً أو منصباً.'
+            },
+            {
+                id: 'taghi',
+                name: 'طاغٍ / مستغنٍ',
+                verse: '﴿ كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ۝ أَن رَّآهُ اسْتَغْنَىٰ ﴾',
+                meaning: 'تجاوز الحدود والتعالي بمجرد الشعور بالاستغناء في منصب أو مال أو مهارة.',
+                danger: 'بداية السقوط المدوي؛ لأن الطغيان يستجلب العداوات ويفقد الإنسان اتزانه.',
+                antidote: 'الافتقار الدائم إلى الله',
+                exercise: 'تذكر نعمة تملكها الآن (صحة، وظيفة، عقل) واستشعر حاجتك لحفظ الله لها في كل لحظة.'
+            },
+            {
+                id: 'kafoor',
+                name: 'كفور (جاحد)',
+                verse: '﴿ إِنَّ الْإِنسَانَ لَكَفُورٌ مُّبِينٌ ﴾',
+                meaning: 'جحود النعم ونسيان فضل الله وفضل الناس، والتركيز فقط على ما ينقصه.',
+                danger: 'يجعل الإنسان ساخطاً دائماً مهما ملك، ويمحو المودة في العلاقات الاجتماعية.',
+                antidote: 'الشكور وتذكر الفضل',
+                exercise: 'اشكر شخصاً أسدى إليك معروفاً في الماضي أو الحاضر برسالة صادقة اليوم.'
+            },
+            {
+                id: 'mustakthir',
+                name: 'مستكثر',
+                verse: '﴿ أَلْهَاكُمُ التَّكَاثُرُ ﴾',
+                meaning: 'الهوس بجمع المزيد من المال أو المتابعين أو الممتلكات للتفاخر دون شبع أو قناعة.',
+                danger: 'يسرق عمرك وراحتك النفسية، ويجتمع مع "الاستغناء" ليصنع الطغيان.',
+                antidote: 'القناعة والزهد الواعي',
+                exercise: 'حدد اليوم ما يكفيك في أمر دنيوي، واشكر الله عليه دون مقارنة نفسك بمن هو فوقك في الماديات.'
+            }
+        ];
+
+        // 2. بيانات محطات الجبل
+        const mountainStages = {
+            peak: {
+                badge: 'قمة الدنيا (الهدف الأسمى)',
+                title: 'القمة: النفس المطمئنة',
+                verse: '﴿ يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ﴾',
+                desc: 'القمة في الدنيا ليست الجنة (فالجنة في الآخرة)، بل القمة هي الوصول إلى "النفس المطمئنة"؛ المرحلة التي تصبح فيها الطاعة سهلة ومريحة لنفسك بعد المجاهدة والتدريب، وتنكسر فيها وساوس الشيطان فتعيش في سكينة وطمأنينة دائمة.'
+            },
+            middle: {
+                badge: 'نقطة الانطلاق والابتلاء',
+                title: 'المنتصف: مكان ولادتك واختبارك',
+                verse: '﴿ فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا ﴾',
+                desc: 'جميعنا وُلدنا في منتصف هذا الطريق الجبلي؛ لا في القمة ولا في القاع. أمامك طريق صاعد يحتاج مجاهدة وعزيمة، وطريق هابط سهل ومُغرٍ يجرك إليه الشيطان والنفس الأمارة بالسوء.'
+            },
+            slope: {
+                badge: 'منحدر الخطر',
+                title: 'منحدر الهبوط: الشهوات والتبرير',
+                verse: '﴿ حُفَّتِ النَّارُ بِالشَّهَوَاتِ ﴾',
+                desc: 'النزول لا يحتاج جهداً؛ يبدأ بنزغ (خاطرة)، ثم تزيين وتبرير للخطأ، ثم انجرار معصية تلو أخرى. تذكر دائماً أن سهولة الطريق ليست دليلاً على صحته.'
+            },
+            abyss: {
+                badge: 'الخطر الأعظم',
+                title: 'القاع: السقوط الحر (الشرك والتعلق بغير الله)',
+                verse: '﴿ وَمَن يُشْرِكْ بِاللَّهِ فَكَأَنَّمَا خَرَّ مِنَ السَّمَاءِ ﴾',
+                desc: 'الذي يُسقط الإنسان إلى قاع الجبل بسقوط حر هو الشرك والتعلق بغير الله؛ حين يخشى الناس ويرجوهم وينسى الله، فيمتلئ قلبه بالرعب والهشاشة ويفقد عزته.'
+            }
+        };
+
+        // 3. بيانات مختبر المواقف اليومية
+        const scenariosData = [
+            {
+                title: 'نجح زميلك في العمل أو أطلق مشروعاً مميزاً',
+                context: 'أنت تملك صلاحية أو كلمة مؤثرة، والمشروع ناجح لكنه ليس مسجلاً باسمك.',
+                weakLabel: 'تصرف "المنوع" (الضعيف نفسياً)',
+                weakAction: 'يضع العصا في الدولاب! يعطل المشروع أو يقلل من قيمته بدافع الغيرة وحب الاستئثار، فيقع في وصف القرآن: ﴿ مَّنَّاعٍ لِّلْخَيْرِ مُعْتَدٍ أَثِيمٍ ﴾.',
+                strongLabel: 'تصرف "مفتاح الخير" (نموذج الإيمان)',
+                strongAction: 'يدعم المشروع ويشيد بزميله وييسر له السبل، مطبقاً: ﴿ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ﴾. النتيجة: يكسب محبة الناس ورفعة القدر عند الله.'
+            },
+            {
+                title: 'جلست في مجلس وبدأ الحاضرون في غيبة شخص غائب',
+                context: 'الكلام يبدو مسلياً للجميع، والصمت قد يبدو موافقة.',
+                weakLabel: 'تصرف "الإنسان التابع للقطيع"',
+                weakAction: 'ينجرف مع المجلس ويشارك في الخوض في عرض أخيه مجاراةً للجلساء، فيخسر حسناته ومروءته.',
+                strongLabel: 'تصرف "مغلاق الشر" (نموذج الإيمان)',
+                strongAction: 'يغلق باب الشر بلباقة وحزم: إما أن يذكر محاسن الغائب، أو يغيّر موضوع الحديث بذكاء ليصون عرض أخيه، فيحمي المجلس ويُرسّخ خلقه القرآني.'
+            },
+            {
+                title: 'حصلت على ترقية أو منصب إداري جديد',
+                context: 'أصبحت بيدك قرارات التعيين والتقييم وصرف المكافآت.',
+                weakLabel: 'تصرف "المستغني الطاغي"',
+                weakAction: 'ينظر للمنصب كغنيمة شخصية! يقرّب معارفه غير الأكفاء، ويتعالى على موظفيه، ويرى أن ذلك حق له بذكائه: ﴿ إِنَّمَا أُوتِيتُهُ عَلَىٰ عِلْمٍ عِندِي ﴾.',
+                strongLabel: 'تصرف "الشكور الأمين"',
+                strongAction: 'ينظر للمنصب كأمانة ومسؤولية؛ يختار الأكفاء، ينصف الجميع، ويتواضع لمن حوله شكراً لله على نعمة التمكين.'
+            },
+            {
+                title: 'رزقك الله مالاً وفيراً وتوسعت تجارتك',
+                context: 'أصبح رصيدك المالي كبيراً ولديك فائض عن حاجتك الأساسية.',
+                weakLabel: 'تصرف "القتور المستكثر"',
+                weakAction: 'يكنز المال ويستمتع برؤيته مجرد أرقام تتضخم في الحسابات البنكية، ويبخل به على المشاريع النافعة والمحتاجين.',
+                strongLabel: 'تصرف "الشكور المتصرف بإرادة المنعم"',
+                strongAction: 'يستثمر المال في بناء مشاريع تنفع المجتمع، ويسعد برؤية أثر ماله بسمةً في وجوه الأسر والمستضعفين.'
+            }
+        ];
+
+        // 4. بيانات مخرجات النموذج القرآني الـ 7 والمتتبع اليومي
+        const pillarsData = [
+            {
+                id: 'p1',
+                num: '1',
+                title: 'حرية العقل والموضوعية',
+                verse: '﴿ قُلْ هَاتُوا بُرْهَانَكُمْ إِن كُنتُمْ صَادِقِينَ ﴾',
+                desc: 'لا تقدس الأشخاص ولا تخضع لثقافة القطيع والأكثرية؛ تدور مع الدليل والبرهان، وتعترف بالحق ولو كان على نفسك.',
+                dailyTask: 'تحققتُ اليوم من دليل معلومة قبل نشرها، أو تراجعتُ عن خطأ بموضوعية دون مكابرة.'
+            },
+            {
+                id: 'p2',
+                num: '2',
+                title: 'الصلابة النفسية والشجاعة',
+                verse: '﴿ سَنُلْقِي فِي قُلُوبِ الَّذِينَ كَفَرُوا الرُّعْبَ بِمَا أَشْرَكُوا بِاللَّهِ ﴾',
+                desc: 'التوحيد الخالص يورث الشجاعة ورباطة الجأش؛ لا تخشى إلا الله ولا ترجو سواه، فلا تنكسر عند المصائب ولا تطغى عند النعم.',
+                dailyTask: 'واجهتُ موقفاً ضاغطاً اليوم بهدوء وتوكل على الله دون جزع أو انفعال.'
+            },
+            {
+                id: 'p3',
+                num: '3',
+                title: 'أدب الحوار والقول الحسن',
+                verse: '﴿ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ ﴾ • ﴿ وَقُولُوا لِلنَّاسِ حُسْنًا ﴾',
+                desc: 'الصلابة النفسية لا تعني الفظاظة؛ الإنسان المؤمن يختار أطيب الألفاظ، ويحاور بالتي هي أحسن دون تجريح أو صراخ.',
+                dailyTask: 'حافظتُ على هدوء صوتي ولطف عباراتي في جميع حواراتي اليوم.'
+            },
+            {
+                id: 'p4',
+                num: '4',
+                title: 'الوعي التاريخي والتحرر من الماضي',
+                verse: '﴿ تِلْكَ أُمَّةٌ قَدْ خَلَتْ ۖ لَهَا مَا كَسَبَتْ ﴾ • ﴿ فَاعْتَبِرُوا يَا أُولِي الْأَبْصَارِ ﴾',
+                desc: 'تتحرر من أعباء أخطاء الماضي وعقده، وتستخلص الدروس والعبر من تجارب الحياة والتاريخ لتبني مستقبلك بوعي.',
+                dailyTask: 'تجاوزتُ إحباطاً سابقاً واستخلصتُ منه درساً عملياً طبقته اليوم.'
+            },
+            {
+                id: 'p5',
+                num: '5',
+                title: 'الإيثار والإنصاف وصيانة الأعراض',
+                verse: '﴿ وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلَىٰ أَلَّا تَعْدِلُوا ﴾',
+                desc: 'تعدل حتى مع خصومك، وتؤثر غيرك على نفسك، وتصون أعراض الناس فلا تغتاب ولا تتجسس وتفي بعهودك.',
+                dailyTask: 'أنصفتُ شخصاً أختلف معه، أو منعتُ غيبة في مجلس وصنتُ عرض غائب.'
+            },
+            {
+                id: 'p6',
+                num: '6',
+                title: 'الاعتدال ورعاية المستضعفين والبر',
+                verse: '﴿ وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ ﴾',
+                desc: 'معتدل في إنفاقك بعيداً عن السفه والتفاخر، بارٌّ بوالديك، ووثيق الصلة بالمستضعفين واليتامى كدليل على صدق إيمانك.',
+                dailyTask: 'بررتُ والديّ أو تواصلتُ مع محتاج/مستضعف وأدخلتُ عليه السرور.'
+            },
+            {
+                id: 'p7',
+                num: '7',
+                title: 'ثقافة الانفصال الواعي وحفظ الفضل',
+                verse: '﴿ وَلَا تَنسَوُا الْفَضْلَ بَيْنَكُمْ ﴾',
+                desc: 'إذا انتهت شراكة عمل أو علاقة أو زواج، لا تفجر في الخصومة ولا تجحد الأيام الجميلة، بل تحفظ الفضل برقيّ ومروءة.',
+                dailyTask: 'تذكرتُ بالخير شخصاً انتهت علاقتي أو شراكتي به دون جحود أو إساءة.'
+            }
+        ];
+
+        // =====================================================================
+        // حالة التطبيق (State) مع الحفظ التلقائي في localStorage
+        // =====================================================================
+        let appState = {
+            activeTab: 'tab-map',
+            selectedTraits: [], // مصفوفة معرفات الصفات المختارة (3 إلى 6)
+            completedPillars: {} // كائن لتتبع إنجاز المهام اليومية
+        };
+
+        // تحميل الحالة من localStorage عند بدء التشغيل
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('quranic_tarbiyah_app_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('تعذر قراءة البيانات المحفوظة:', e);
+            }
+        }
+
+        // حفظ الحالة في localStorage
+        function saveState() {
+            try {
+                localStorage.setItem('quranic_tarbiyah_app_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.warn('تعذر حفظ البيانات:', e);
+            }
+        }
+
+        // عرض رسالة تنبيه لطيفة (بديل alert)
+        let toastTimeout;
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const messageEl = document.getElementById('toast-message');
+            messageEl.textContent = msg;
+            container.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                container.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+
+        // =====================================================================
+        // التفاعل مع بطاقات المناعة الشاملة (التبويب الأول)
+        // =====================================================================
+        function toggleImmunityCard(cardId) {
+            const el = document.getElementById(cardId);
+            if (!el) return;
+            const isNowHidden = el.classList.toggle('hidden');
+            const card = el.closest('[onclick]');
+            if (card) {
+                card.classList.toggle('border-goldWarm', !isNowHidden);
+            }
+        }
+
+        // =====================================================================
+        // التنقل بين التبويبات
+        // =====================================================================
+        function switchTab(tabId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // إظهار القسم المطلوب
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+
+            // تحديث أزرار التنقل
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emeraldDeep', 'text-white', 'shadow-soft');
+                btn.classList.add('bg-white', 'text-inkDark', 'border', 'border-emeraldDeep/10');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-inkDark', 'border', 'border-emeraldDeep/10');
+                activeBtn.classList.add('bg-emeraldDeep', 'text-white', 'shadow-soft');
+                activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            appState.activeTab = tabId;
+            saveState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // منطق التبويب الثاني: مرآة النفس والصفات الـ 15
+        // =====================================================================
+        function renderTraitsGrid() {
+            const grid = document.getElementById('traits-grid');
+            grid.innerHTML = '';
+
+            traitsData.forEach((trait, index) => {
+                const isSelected = appState.selectedTraits.includes(trait.id);
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-5 transition-all border-2 flex flex-col justify-between ${
+                    isSelected 
+                    ? 'bg-coralSoft/50 border-coralCalm shadow-soft' 
+                    : 'bg-white border-emeraldDeep/10 hover:border-emeraldDeep/40 shadow-sm'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg ${isSelected ? 'bg-coralCalm text-white' : 'bg-ivory text-inkMuted'}">
+                                #${index + 1}
+                            </span>
+                            <button onclick="toggleSelectTrait('${trait.id}')" class="px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+                                isSelected 
+                                ? 'bg-coralCalm text-white shadow-sm' 
+                                : 'bg-emeraldSoft text-emeraldDeep hover:bg-emeraldDeep hover:text-white'
+                            }">
+                                ${isSelected ? '✓ محددة في نفسي' : '+ حدد للتشخيص'}
+                            </button>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-emeraldDeep mb-1">${trait.name}</h3>
+                        <p class="quran-text text-base font-bold text-goldWarm mb-2">${trait.verse}</p>
+                        <p class="text-xs sm:text-sm text-inkDark/85 leading-relaxed line-clamp-2 mb-4">${trait.meaning}</p>
+                    </div>
+                    <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-emeraldDeep">العلاج: ${trait.antidote}</span>
+                        <button onclick="openTraitViewer('${trait.id}')" class="text-xs font-extrabold text-inkMuted hover:text-emeraldDeep underline">
+                            التفاصيل ←
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            updateSelectedCounter();
+        }
+
+        function openTraitViewer(traitId) {
+            const trait = traitsData.find(t => t.id === traitId);
+            if (!trait) return;
+
+            document.getElementById('viewer-title').textContent = `صفة: ${trait.name}`;
+            document.getElementById('viewer-verse').textContent = trait.verse;
+            document.getElementById('viewer-meaning').textContent = trait.meaning;
+            document.getElementById('viewer-danger').textContent = trait.danger;
+            document.getElementById('viewer-antidote').textContent = trait.antidote;
+
+            const viewer = document.getElementById('trait-detail-viewer');
+            viewer.classList.remove('hidden');
+            viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeTraitViewer() {
+            document.getElementById('trait-detail-viewer').classList.add('hidden');
+        }
+
+        function toggleSelectTrait(traitId) {
+            const idx = appState.selectedTraits.indexOf(traitId);
+            if (idx > -1) {
+                appState.selectedTraits.splice(idx, 1);
+            } else {
+                if (appState.selectedTraits.length >= 6) {
+                    showToast('الحد الأقصى للتشخيص الدقيق هو 6 صفات ظاهرة، يمكنك إلغاء صفة لاختيار غيرها.');
+                    return;
+                }
+                appState.selectedTraits.push(traitId);
+            }
+            saveState();
+            renderTraitsGrid();
+        }
+
+        function updateSelectedCounter() {
+            const count = appState.selectedTraits.length;
+            document.getElementById('selected-count').textContent = count;
+            const btn = document.getElementById('btn-generate-plan');
+            btn.disabled = count < 1;
+        }
+
+        function generatePersonalPlan() {
+            if (appState.selectedTraits.length < 3) {
+                showToast('يُفضل اختيار 3 إلى 6 صفات لتشخيص أدق، وسننشئ لك خطتك الآن.');
+            } else {
+                showToast('تم استخراج خطتك النفسية العلاجية بنجاح!');
+            }
+
+            const container = document.getElementById('plan-cards-container');
+            container.innerHTML = '';
+
+            appState.selectedTraits.forEach(id => {
+                const trait = traitsData.find(t => t.id === id);
+                if (!trait) return;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white text-inkDark rounded-2xl p-5 shadow-md space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-coralSoft text-coralCalm text-xs font-extrabold">نقطة الضعف: ${trait.name}</span>
+                        <span class="text-emeraldDeep font-extrabold text-xs">← العلاج: ${trait.antidote}</span>
+                    </div>
+                    <div class="bg-ivory p-3 rounded-xl border border-goldWarm/30">
+                        <div class="text-xs font-bold text-inkMuted mb-1">🎯 تمرينك العملي اليوم:</div>
+                        <p class="text-sm font-bold text-emeraldDeep leading-relaxed">${trait.exercise}</p>
+                    </div>
+                    <div class="text-center pt-1">
+                        <span class="text-xs text-inkMuted block mb-0.5">آية للتركيز والتدبر:</span>
+                        <span class="quran-text text-lg font-bold text-goldWarm">${trait.verse}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            const planSection = document.getElementById('personal-plan-section');
+            planSection.classList.remove('hidden');
+            planSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetDiagnosis() {
+            appState.selectedTraits = [];
+            saveState();
+            renderTraitsGrid();
+            document.getElementById('personal-plan-section').classList.add('hidden');
+            showToast('تم تصفير الاختيارات، يمكنك إعادة التشخيص في أي وقت.');
+        }
+
+        // =====================================================================
+        // منطق التبويب الثالث: طريق الجبل، زر الطوارئ، ومختبر المواقف
+        // =====================================================================
+        function selectMountainStage(stageKey) {
+            const stage = mountainStages[stageKey];
+            if (!stage) return;
+
+            document.getElementById('m-badge').textContent = stage.badge;
+            document.getElementById('m-title').textContent = stage.title;
+            document.getElementById('m-verse').textContent = stage.verse;
+            document.getElementById('m-desc').textContent = stage.desc;
+            showToast(`تم عرض تفاصيل: ${stage.title}`);
+        }
+
+        function openEmergencyTool() {
+            const stepsEl = document.getElementById('emergency-steps');
+            stepsEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('تنفس بعمق.. حدد في أي مرحلة من المراحل الثلاث أنت الآن لتقطعها فوراً.');
+        }
+
+        function activateEmergencyStep(stepNum) {
+            const messages = {
+                1: 'أحسنت! الاستعاذة الفورية عند أول خاطرة تقطع حبل الشيطان قبل أن يكبر.',
+                2: 'وعي رائع! كشف التبريرات الكاذبة يعيد عقلك إلى الصواب والبرهان.',
+                3: 'تذكر دائمًا: سهولة الخطأ فخ، ومجاهدة النفس هي طريق الصلابة والطمأنينة.'
+            };
+            showToast(messages[stepNum]);
+        }
+
+        function loadScenario(index) {
+            const scen = scenariosData[index];
+            if (!scen) return;
+
+            // تحديث أزرار السيناريوهات
+            document.querySelectorAll('.scen-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'scen-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-emeraldDeep text-white transition-all shadow-sm';
+                } else {
+                    btn.className = 'scen-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-ivory text-inkDark border border-gray-200 hover:bg-emeraldSoft transition-all';
+                }
+            });
+
+            const container = document.getElementById('scenario-container');
+            container.innerHTML = `
+                <div class="mb-5">
+                    <span class="text-xs font-extrabold text-emeraldDeep bg-emeraldSoft px-3 py-1 rounded-lg">الموقف الواقعي</span>
+                    <h4 class="text-lg sm:text-xl font-extrabold text-inkDark mt-2">${scen.title}</h4>
+                    <p class="text-sm text-inkMuted mt-1">${scen.context}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border-2 border-coralCalm/30">
+                        <div class="flex items-center gap-2 text-coralCalm font-extrabold text-sm mb-2">
+                            <span>❌</span>
+                            <span>${scen.weakLabel}</span>
+                        </div>
+                        <p class="text-sm text-inkDark leading-relaxed">${scen.weakAction}</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border-2 border-emeraldDeep/40 shadow-sm">
+                        <div class="flex items-center gap-2 text-emeraldDeep font-extrabold text-sm mb-2">
+                            <span>✅</span>
+                            <span>${scen.strongLabel}</span>
+                        </div>
+                        <p class="text-sm text-inkDark leading-relaxed">${scen.strongAction}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // منطق التبويب الرابع: مخرجات النموذج القرآني الـ 7 ومتتبع العادات اليومي
+        // =====================================================================
+        function renderPillarsList() {
+            const list = document.getElementById('pillars-list');
+            list.innerHTML = '';
+
+            pillarsData.forEach(pillar => {
+                const isDone = !!appState.completedPillars[pillar.id];
+                const item = document.createElement('div');
+                item.className = `rounded-2xl p-5 sm:p-6 transition-all border-2 ${
+                    isDone 
+                    ? 'bg-emeraldSoft/50 border-emeraldDeep shadow-soft' 
+                    : 'bg-white border-emeraldDeep/10 shadow-sm'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-2 max-w-3xl">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-emeraldDeep text-goldWarm font-extrabold flex items-center justify-center shrink-0">
+                                    ${pillar.num}
+                                </span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-emeraldDeep">${pillar.title}</h3>
+                            </div>
+                            <p class="quran-text text-lg font-bold text-goldWarm">${pillar.verse}</p>
+                            <p class="text-sm text-inkDark/90 leading-relaxed">${pillar.desc}</p>
+                        </div>
+
+                        <!-- مربع التدريب اليومي التفاعلي -->
+                        <div class="lg:w-80 shrink-0 bg-ivory rounded-2xl p-4 border border-goldWarm/30">
+                            <label class="flex items-start gap-3 cursor-pointer select-none">
+                                <input type="checkbox" onchange="togglePillarTask('${pillar.id}')" ${isDone ? 'checked' : ''} class="mt-1 w-5 h-5 accent-emeraldDeep rounded cursor-pointer shrink-0">
+                                <div>
+                                    <span class="text-xs font-extrabold text-goldWarm block mb-1">التدريب اليومي:</span>
+                                    <span class="text-xs sm:text-sm font-bold ${isDone ? 'line-through text-inkMuted' : 'text-inkDark'} leading-snug block">
+                                        ${pillar.dailyTask}
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+
+            updateProgressIndicators();
+        }
+
+        function togglePillarTask(pillarId) {
+            appState.completedPillars[pillarId] = !appState.completedPillars[pillarId];
+            saveState();
+            renderPillarsList();
+
+            if (appState.completedPillars[pillarId]) {
+                showToast('بارك الله فيك! خطوة عملية جديدة نحو الصلابة النفسية والمناعة الشاملة.');
+            }
+        }
+
+        function updateProgressIndicators() {
+            const total = pillarsData.length;
+            const completedCount = Object.values(appState.completedPillars).filter(Boolean).length;
+            const percent = Math.round((completedCount / total) * 100);
+
+            // تحديث الشريط العلوي
+            document.getElementById('header-score').textContent = `${percent}%`;
+            document.getElementById('header-progress-bar').style.width = `${percent}%`;
+
+            // تحديث شريط تبويب الأركان
+            document.getElementById('pillars-percent').textContent = `${percent}%`;
+            document.getElementById('pillars-progress-bar').style.width = `${percent}%`;
+
+            const feedbackEl = document.getElementById('pillars-feedback');
+            if (percent === 0) {
+                feedbackEl.textContent = 'ابدأ بتطبيق مهمة واحدة اليوم لتعزيز صلابتك النفسية.';
+            } else if (percent < 50) {
+                feedbackEl.textContent = 'بداية طيبة! استمر في مجاهدة النفس وبناء عاداتك.';
+            } else if (percent < 100) {
+                feedbackEl.textContent = 'أداء رائع! مناعتك النفسية والعقلية في تصاعد مستمر.';
+            } else {
+                feedbackEl.textContent = 'ما شاء الله! أتممت جميع تدريبات الصلابة والمناعة اليومية بنجاح 👑';
+            }
+        }
+
+        // =====================================================================
+        // التهيئة عند تحميل الصفحة
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderTraitsGrid();
+            loadScenario(0);
+            renderPillarsList();
+
+            // إذا كان لدى المستخدم خطة محفوظة مسبقاً، اعرضها تلقائياً
+            if (appState.selectedTraits && appState.selectedTraits.length > 0) {
+                const container = document.getElementById('plan-cards-container');
+                container.innerHTML = '';
+                appState.selectedTraits.forEach(id => {
+                    const trait = traitsData.find(t => t.id === id);
+                    if (!trait) return;
+                    const card = document.createElement('div');
+                    card.className = 'bg-white text-inkDark rounded-2xl p-5 shadow-md space-y-3';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-coralSoft text-coralCalm text-xs font-extrabold">نقطة الضعف: ${trait.name}</span>
+                            <span class="text-emeraldDeep font-extrabold text-xs">← العلاج: ${trait.antidote}</span>
+                        </div>
+                        <div class="bg-ivory p-3 rounded-xl border border-goldWarm/30">
+                            <div class="text-xs font-bold text-inkMuted mb-1">🎯 تمرينك العملي اليوم:</div>
+                            <p class="text-sm font-bold text-emeraldDeep leading-relaxed">${trait.exercise}</p>
+                        </div>
+                        <div class="text-center pt-1">
+                            <span class="text-xs text-inkMuted block mb-0.5">آية للتركيز والتدبر:</span>
+                            <span class="quran-text text-lg font-bold text-goldWarm">${trait.verse}</span>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                document.getElementById('personal-plan-section').classList.remove('hidden');
+            }
+
+            // استعادة التبويب الأخير إن وجد
+            if (appState.activeTab) {
+                switchTab(appState.activeTab);
+            }
+        });
+    </script>
+</body>
+</html>
